@@ -6,6 +6,7 @@ import { brandIcons } from './icons';
 // Oficjalne grafiki marek wgrane ręcznie (public/integracje)
 const brandImages = {
   Erli: { src: '/integracje/erli.png', fit: 'object-cover' },
+  Temu: { src: '/integracje/temu.png', fit: 'object-contain' },
   Amazon: { src: '/integracje/amazon.png', fit: 'object-contain bg-white border border-slate-100 p-0.5' },
 };
 
