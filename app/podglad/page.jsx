@@ -69,7 +69,7 @@ export default function Home() {
               <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-400">
                 <span><span className="text-brand-500">✓</span> Bez karty</span>
                 <span><span className="text-brand-500">✓</span> Wszystkie funkcje w każdym planie</span>
-                <span><span className="text-brand-500">✓</span> Migracja z BaseLinkera za nas</span>
+                <span><span className="text-brand-500">✓</span> Migrację robimy za Ciebie</span>
               </div>
             </div>
             <div className="hero-in-2"><Dashboard /></div>

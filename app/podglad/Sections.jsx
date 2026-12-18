@@ -288,7 +288,7 @@ export function Migration() {
       <div className="container-x">
         <Reveal className="max-w-3xl">
           <div className="eyebrow">Migracja</div>
-          <h2 className="h2 mt-3">Przejdź z BaseLinkera<br className="hidden sm:block" /> w jeden dzień.</h2>
+          <h2 className="h2 mt-3">Przenosisz sklep<br className="hidden sm:block" /> w jeden dzień.</h2>
           <p className="lead">Przenosimy produkty, stany, zamówienia i ustawienia integracji. Twoje oferty działają przez cały czas przenosin.</p>
         </Reveal>
         <div className="relative mt-14">
@@ -356,7 +356,7 @@ export function Pricing() {
 const faq = [
   ['Czy Comro już działa?', 'Trwa zamknięta beta. Zapisz się, a odezwiemy się, gdy zwolni się miejsce dla kolejnych sklepów.'],
   ['Ile to kosztuje?', 'Do 50 zamówień miesięcznie nie płacisz nic. Powyżej planujemy 79 zł netto miesięcznie i 0,15 zł za zamówienie. Cennik może się zmienić przed startem płatnej wersji.'],
-  ['Czy przeniosę dane z BaseLinkera?', 'Tak. Pomagamy przenieść produkty, stany magazynowe, zamówienia i ustawienia integracji, a Twoje oferty działają w trakcie przenosin.'],
+  ['Czy przeniosę dane z obecnego systemu?', 'Tak. Pomagamy przenieść produkty, stany magazynowe, zamówienia i ustawienia integracji, a Twoje oferty działają w trakcie przenosin.'],
   ['Jak Comro zmienia ceny na Allegro?', 'Przez oficjalne API Allegro i tylko w granicach, które ustawisz: minimalna marża i maksymalna obniżka.'],
   ['Gdzie są przechowywane moje dane?', 'Na serwerach w Unii Europejskiej. Z każdym sklepem podpisujemy umowę powierzenia danych.'],
 ];
@@ -406,7 +406,7 @@ export function Beta() {
           <div className="relative grid items-center lg:grid-cols-2">
             <div className="px-6 py-14 sm:px-14 sm:py-20">
               <h2 className="h2">Zacznij sprzedawać<br className="hidden sm:block" /> <span className="text-brand-500">pod kontrolą.</span></h2>
-              <p className="mt-5 max-w-md text-lg leading-relaxed text-slate-300">Zapisz się do zamkniętej bety. Pierwsze sklepy dostają Comro za darmo w zamian za opinie, a dane z BaseLinkera przenosimy za Ciebie.</p>
+              <p className="mt-5 max-w-md text-lg leading-relaxed text-slate-300">Zapisz się do zamkniętej bety. Pierwsze sklepy dostają Comro za darmo w zamian za opinie, a dane z obecnego systemu przenosimy za Ciebie.</p>
               {state === 'done' ? (
                 <div className="mt-8 rounded-2xl bg-white/10 p-6 text-lg font-semibold">Dzięki! Odezwiemy się, gdy beta ruszy.</div>
               ) : (
@@ -446,7 +446,7 @@ export function Footer() {
         <div>
           <div className="text-sm font-bold text-white">Start</div>
           <ul className="mt-4 space-y-2.5 text-sm">
-            {[['Migracja z BaseLinkera', '#migracja'], ['Dołącz do bety', '#beta']].map(([l, h]) => <li key={l}><a href={h} className="transition hover:text-white">{l}</a></li>)}
+            {[['Migracja', '#migracja'], ['Dołącz do bety', '#beta']].map(([l, h]) => <li key={l}><a href={h} className="transition hover:text-white">{l}</a></li>)}
           </ul>
         </div>
       </div>

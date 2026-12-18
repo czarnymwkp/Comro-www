@@ -5,7 +5,7 @@ import './globals.css';
 export const metadata = {
   title: 'Comro – zamówienia, magazyn i ceny z Allegro, Erli i sklepu w jednym panelu',
   description:
-    'Comro to polska platforma dla sprzedawców e-commerce: integracje marketplace, zamówienia, magazyn, faktury KSeF, PriceMap i marketing automation. Alternatywa dla BaseLinkera.',
+    'Comro to polska platforma dla sprzedawców e-commerce: integracje marketplace, zamówienia, magazyn, faktury KSeF, PriceMap i marketing automation.',
   metadataBase: new URL('https://comro.pl'),
   openGraph: { title: 'Comro – sprzedaż wielokanałowa w jednym panelu', locale: 'pl_PL', type: 'website' },
 };
