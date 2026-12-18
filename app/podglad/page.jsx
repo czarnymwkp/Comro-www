@@ -77,9 +77,9 @@ export default function Home() {
         </Reveal>
         <div className="marquee-mask mt-10 space-y-4">
           {rows.map((row, r) => (
-            <div key={r} className="flex w-max gap-4" style={{ animation: `marquee ${r ? 46 : 38}s linear infinite ${r ? 'reverse' : ''}` }}>
+            <div key={r} className="flex w-max will-change-transform" style={{ animation: `marquee ${r ? 46 : 38}s linear infinite ${r ? 'reverse' : ''}` }}>
               {row.concat(row, row, row).map(([name, type], i) => (
-                <div key={i} className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-5 py-3 shadow-sm">
+                <div key={i} className="mr-4 flex shrink-0 items-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-5 py-3 shadow-sm">
                   <BrandLogo name={name} />
                   <div className="text-left">
                     <div className="text-sm font-bold text-ink">{name}</div>
