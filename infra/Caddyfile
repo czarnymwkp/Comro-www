@@ -17,3 +17,8 @@ kaneo.{$DOMAIN} {
 	encode gzip
 	reverse_proxy kaneo:5173
 }
+
+app.{$DOMAIN} {
+	encode gzip
+	reverse_proxy app:3000
+}

@@ -1,0 +1,18 @@
+# Panel klienta Comro (app.comro.pl). Dołączany do compose.yml przez COMPOSE_FILE w .env.
+services:
+  app:
+    build: ./app-src
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://comro:${APP_DB_PASSWORD}@postgres:5432/comro
+      BETTER_AUTH_URL: https://app.${DOMAIN}
+      BETTER_AUTH_SECRET: ${APP_AUTH_SECRET}
+      ALLOW_SIGNUP: ${APP_ALLOW_SIGNUP:-false}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-465}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
