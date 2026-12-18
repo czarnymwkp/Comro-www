@@ -8,13 +8,9 @@ export default function Dashboard() {
   ];
   return (
     <div className="relative">
-      <div className="absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-tr from-brand-500/30 via-brand-500/5 to-transparent blur-2xl" />
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white text-ink shadow-2xl shadow-black/40">
         <div className="flex items-center gap-2 border-b border-slate-100 bg-slate-50 px-4 py-3">
-          <span className="h-2.5 w-2.5 rounded-full bg-rose-300" />
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-300" />
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-300" />
-          <span className="ml-3 text-xs text-slate-400">app.comro.pl / pulpit</span>
+          <span className="text-xs text-slate-400">app.comro.pl/pulpit</span>
         </div>
         <div className="grid grid-cols-3 gap-3 p-4 sm:gap-4 sm:p-5">
           {[
@@ -49,7 +45,7 @@ export default function Dashboard() {
           </div>
           <div className="col-span-3 rounded-xl border border-brand-100 bg-brand-50 p-4">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-brand-700"><span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-brand-500 align-middle" />PriceMap</span>
+              <span className="font-semibold text-brand-700">PriceMap</span>
               <span className="text-slate-500">aktualizacja 2 min temu</span>
             </div>
             <div className="mt-2 text-sm">Słuchawki X200: konkurent obniżył cenę do <b>149,00 zł</b>. Ustawiono <b>148,49 zł</b> (marża 18%, min. 15%).</div>

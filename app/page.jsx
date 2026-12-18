@@ -29,7 +29,7 @@ export default function ComingSoon() {
         </p>
       </section>
 
-      <footer className="relative z-10 pb-6 text-center text-xs text-slate-500">© {new Date().getFullYear()} Comro · comro.pl</footer>
+      <footer className="relative z-10 pb-6 text-center text-xs text-slate-500">© {new Date().getFullYear()} Comro</footer>
     </main>
   );
 }

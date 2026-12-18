@@ -47,17 +47,12 @@ export default function Home() {
       </header>
 
       <div className="relative overflow-hidden bg-navy-900 text-white">
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
-        <div className="pointer-events-none absolute -right-40 -top-40 h-[560px] w-[560px] rounded-full bg-brand-500/25 blur-[120px]" />
         <section className="relative pb-24 pt-32 sm:pb-28 sm:pt-40">
           <HeroFlow />
           <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
-            <div className="hero-in">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-slate-200">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-500" /> Zapisy do zamkniętej bety
-              </span>
-              <h1 className="mt-6 text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-7xl">
-                Cały handel.<br /><span className="text-brand-500">Pod kontrolą.</span>
+            <div>
+              <h1 className="text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-7xl">
+                Cały handel.<br />Pod kontrolą.
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
                 Allegro, Erli i Twój sklep w jednym panelu: zamówienia, magazyn, faktury z KSeF i wysyłka. Do tego PriceMap z cenami konkurencji na żywo i marketing automation na danych z zamówień.
@@ -66,13 +61,9 @@ export default function Home() {
                 <a href="#beta" className="btn bg-brand-500 px-6 py-3.5 text-white shadow-lg shadow-brand-500/30 hover:bg-brand-600">Dołącz do bety za darmo</a>
                 <a href="#funkcje" className="btn border border-white/20 px-6 py-3.5 text-white hover:bg-white/10">Zobacz funkcje</a>
               </div>
-              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-400">
-                <span><span className="text-brand-500">✓</span> Bez karty</span>
-                <span><span className="text-brand-500">✓</span> Wszystkie funkcje w każdym planie</span>
-                <span><span className="text-brand-500">✓</span> Migrację robimy za Ciebie</span>
-              </div>
+              <p className="mt-6 max-w-md text-sm leading-relaxed text-slate-400">Trwają zapisy do zamkniętej bety. Bez karty, ze wszystkimi funkcjami w każdym planie. Migrację robimy za Ciebie.</p>
             </div>
-            <div className="hero-in-2"><Dashboard /></div>
+            <div><Dashboard /></div>
           </div>
         </section>
       </div>
@@ -80,14 +71,9 @@ export default function Home() {
       <section id="integracje" className="relative overflow-hidden bg-cream py-20">
         <Reveal className="container-x flex flex-col items-center gap-6 text-center sm:flex-row sm:justify-between sm:text-left">
           <div>
-            <div className="eyebrow">Integracje</div>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Podłączasz raz. Sprzedajesz wszędzie.</h2>
+            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Podłączasz raz. Sprzedajesz wszędzie.</h2>
           </div>
-          <div className="flex gap-8">
-            {[['14+', 'integracji na start'], ['5 min', 'sync stanów'], ['0 zł', 'za każdą kolejną']].map(([n, l]) => (
-              <div key={l}><div className="font-display text-3xl font-extrabold text-brand-600">{n}</div><div className="text-xs text-slate-500">{l}</div></div>
-            ))}
-          </div>
+          <p className="max-w-xs text-slate-600 sm:text-right">14 integracji na start. Stany synchronizują się co 5 minut, a kolejne kanały dodajesz bez dopłat.</p>
         </Reveal>
         <div className="marquee-mask mt-10 space-y-4">
           {rows.map((row, r) => (

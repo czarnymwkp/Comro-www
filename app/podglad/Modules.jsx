@@ -15,7 +15,7 @@ function VisOrders() {
     <Deck className="space-y-2">
       {rows.map((r, i) => (
         <div key={r[0]} className="flex items-center justify-between rounded-xl border border-slate-100 bg-white px-4 py-3 text-sm" style={{ animationDelay: `${i * 90}ms` }}>
-          <div className="flex items-center gap-3"><span className="font-mono text-xs text-slate-400">{r[0]}</span><span className="font-semibold">{r[2]}</span></div>
+          <div className="flex items-center gap-3"><span className="text-xs tabular-nums text-slate-400">{r[0]}</span><span className="font-semibold">{r[2]}</span></div>
           <div className="flex items-center gap-2"><Chip c="bg-navy-900 text-white">{r[1]}</Chip><span className="hidden w-20 text-right font-semibold sm:inline">{r[3]}</span><Chip c={r[5]}>{r[4]}</Chip></div>
         </div>
       ))}
@@ -25,7 +25,7 @@ function VisOrders() {
 function VisStock() {
   return (
     <Deck className="space-y-3">
-      <div className="rounded-xl border border-slate-100 bg-white p-4 text-sm"><div className="font-semibold">Kubek ceramiczny 350 ml</div><div className="mt-1 text-xs text-slate-500">Sprzedany na Allegro · stan zmieniony wszędzie</div></div>
+      <div className="rounded-xl border border-slate-100 bg-white p-4 text-sm"><div className="font-semibold">Kubek ceramiczny 350 ml</div><div className="mt-1 text-xs text-slate-500">Sprzedany na Allegro, stan zmieniony wszędzie</div></div>
       {['Allegro', 'Erli', 'Sklep', 'Temu'].map((c, i) => (
         <div key={c} className="flex items-center justify-between rounded-xl border border-slate-100 bg-white px-4 py-3 text-sm" style={{ animationDelay: `${(i + 1) * 90}ms` }}>
           <span className="font-semibold">{c}</span><span><span className="text-slate-400 line-through">24 szt.</span> <span className="ml-2 font-bold text-brand-600">23 szt.</span></span>
@@ -42,7 +42,7 @@ function VisProducts() {
         {[92, 100, 84, 70].map((w, i) => <div key={i} className="anim-bar h-2.5 rounded bg-slate-100" style={{ width: `${w}%`, animationDelay: `${i * 120}ms` }} />)}
       </div>
       <div className="mt-5 grid grid-cols-3 gap-2 text-center text-xs">
-        {['Allegro', 'Erli', 'Sklep'].map((c) => <div key={c} className="rounded-lg bg-cream py-2 font-semibold">{c} ✓</div>)}
+        {['Allegro', 'Erli', 'Sklep'].map((c) => <div key={c} className="rounded-lg bg-cream py-2 font-semibold">{c}</div>)}
       </div>
     </div>
   );
@@ -50,8 +50,8 @@ function VisProducts() {
 function VisShipping() {
   return (
     <div className="mx-auto max-w-xs rounded-xl border-2 border-dashed border-slate-300 bg-white p-5 font-mono text-xs">
-      <div className="flex justify-between text-[11px] font-bold"><span>INPOST · PACZKOMAT</span><span>A</span></div>
-      <div className="mt-3 text-slate-500">ODBIORCA</div><div className="font-sans text-sm font-semibold">Anna Wiśniewska</div><div>KRA01M · Kraków</div>
+      <div className="flex justify-between text-[11px] font-bold"><span>InPost Paczkomat</span><span>A</span></div>
+      <div className="mt-3 text-slate-500">Odbiorca</div><div className="font-sans text-sm font-semibold">Anna Wiśniewska</div><div>KRA01M, Kraków</div>
       <div className="mt-4 flex h-12 items-end gap-[2px]">{Array.from({ length: 46 }).map((_, i) => <div key={i} className="bg-ink" style={{ width: i % 3 ? 2 : 3, height: `${60 + ((i * 37) % 40)}%` }} />)}</div>
       <div className="mt-2 text-center tracking-widest">6200 1427 0911 3458</div>
     </div>
@@ -60,13 +60,13 @@ function VisShipping() {
 function VisInvoice() {
   return (
     <div className="rounded-xl border border-slate-100 bg-white p-5 text-sm">
-      <div className="flex items-center justify-between"><div className="font-bold">Faktura FV 1182/12/2026</div><Chip c="bg-emerald-50 text-emerald-700">KSeF ✓</Chip></div>
+      <div className="flex items-center justify-between"><div className="font-bold">Faktura FV 1182/12/2026</div><Chip c="bg-emerald-50 text-emerald-700">w KSeF</Chip></div>
       <div className="mt-4 space-y-2 text-slate-600">
         <div className="flex justify-between"><span>Słuchawki X200 Pro</span><span>149,99 zł</span></div>
         <div className="flex justify-between"><span>Wysyłka InPost</span><span>12,99 zł</span></div>
         <div className="flex justify-between border-t border-slate-100 pt-2 font-bold text-ink"><span>Razem brutto</span><span>162,98 zł</span></div>
       </div>
-      <div className="mt-4 text-xs text-slate-500">Wystawiona automatycznie po opłaceniu · przekazana do księgowości</div>
+      <div className="mt-4 text-xs text-slate-500">Wystawiona automatycznie po opłaceniu i przekazana do księgowości</div>
     </div>
   );
 }
@@ -81,12 +81,12 @@ function VisPrice() {
         </div>
       ))}
     </Deck>
-      <div className="pt-2 text-xs text-slate-500">Marża 18% · granica 15% · zmiana 2 min temu</div>
+      <div className="pt-2 text-xs text-slate-500">Marża 18%, granica 15%, zmiana 2 min temu</div>
     </div>
   );
 }
 function VisMail() {
-  const steps = [['Koszyk porzucony', '0 min'], ['Mail z przypomnieniem', '+1 h'], ['Kod -10%', '+24 h'], ['Zamówienie wróciło', '✓']];
+  const steps = [['Koszyk porzucony', '0 min'], ['Mail z przypomnieniem', '+1 h'], ['Kod -10%', '+24 h'], ['Zamówienie wróciło', 'kupione']];
   return (
     <div className="relative pl-6">
       <div className="absolute bottom-3 left-[9px] top-3 w-0.5 bg-brand-200" />
@@ -140,8 +140,7 @@ export default function Modules() {
     <section id="funkcje" className="py-24 sm:py-32">
       <div className="container-x">
         <Reveal className="max-w-3xl">
-          <div className="eyebrow">Funkcje</div>
-          <h2 className="h2 mt-3">Zamiast sześciu paneli<br className="hidden sm:block" /> otwierasz jeden.</h2>
+          <h2 className="h2">Zamiast sześciu paneli<br className="hidden sm:block" /> otwierasz jeden.</h2>
           <p className="lead">Comro obsługuje całą drogę zamówienia: od wystawienia oferty, przez magazyn i wysyłkę, aż po fakturę i powrót klienta.</p>
         </Reveal>
 
@@ -165,9 +164,9 @@ export default function Modules() {
                     <div className="overflow-hidden">
                       <p className="pb-4 leading-relaxed text-slate-600">{m.text}</p>
                       <div className="mb-6 rounded-2xl bg-cream p-5">
-                        <div className="text-[11px] font-bold uppercase tracking-widest text-slate-500">Problem</div>
+                        <div className="text-xs font-semibold text-slate-500">Problem</div>
                         <p className="mt-1 text-sm text-slate-600">{m.problem}</p>
-                        <div className="mt-4 text-[11px] font-bold uppercase tracking-widest text-brand-600">Co zyskujesz z Comro</div>
+                        <div className="mt-4 text-xs font-semibold text-brand-600">Co zyskujesz z Comro</div>
                         <p className="mt-1 font-bold">{m.gain}</p>
                       </div>
                       <div className="mb-6 rounded-2xl bg-navy-900 p-4 lg:hidden"><MVis /></div>
@@ -180,7 +179,6 @@ export default function Modules() {
 
           <div className="hidden lg:block">
             <div className="sticky top-28 overflow-hidden rounded-3xl bg-navy-900 p-8 shadow-2xl shadow-navy-900/20">
-              <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-500/25 blur-3xl" />
               <div className="relative mb-5 flex items-center justify-between text-sm text-slate-300">
                 <span className="font-semibold text-white">{modules[open].name}</span>
                 <span className="text-xs">{open + 1} / {modules.length}</span>
