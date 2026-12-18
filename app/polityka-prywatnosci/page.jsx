@@ -56,7 +56,7 @@ export default function Polityka() {
         <H2>1. Kto jest administratorem danych</H2>
         <P>
           Administratorem danych jest Łukasz Czarnota, prowadzący jednoosobową działalność gospodarczą pod firmą{' '}
-          <strong className="text-ink">Ant.IT Łukasz Czarnota</strong>, Słodków Drugi 5, NIP 7151914701.
+          <strong className="text-ink">Ant.IT Łukasz Czarnota</strong>, Słodków Drugi 5, 23-206 Stróża, NIP 7151914701.
         </P>
         <P>We wszystkich sprawach dotyczących danych osobowych napisz na adres <Mail />.</P>
 
