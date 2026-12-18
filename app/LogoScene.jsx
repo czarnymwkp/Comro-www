@@ -7,7 +7,7 @@ const MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g f
 <path d="M5 10H31Q44 10 54 18L94 50 54 82Q44 90 31 90H5V73H30Q37 73 43 68L66 50 43 32Q37 27 30 27H5Z"/>
 <path d="M5 42H34L45 50 34 58H5Z"/></g></svg>`;
 
-export default function LogoScene() {
+export default function LogoScene({ fixed = false }) {
   const mount = useRef(null);
 
   useEffect(() => {
@@ -22,7 +22,7 @@ export default function LogoScene() {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
-    const fitZ = () => 9 * Math.max(1, Math.min(1.7, 640 / w));
+    const fitZ = () => (fixed ? 8.5 : 9 * Math.max(1, Math.min(1.7, 640 / w)));
     camera.position.set(0, 0, fitZ());
 
     scene.add(new THREE.AmbientLight(0xffffff, 0.55));
@@ -83,9 +83,14 @@ export default function LogoScene() {
     };
     window.addEventListener('resize', onResize);
 
+    let visible = true;
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
+    io.observe(el);
     const clock = new THREE.Clock();
     let raf;
     const tick = () => {
+      raf = requestAnimationFrame(tick);
+      if (!visible) return;
       const t = clock.getElapsedTime();
       const speed = reduce ? 0 : 1;
       // wejście: znak wlatuje i obraca się do pozycji
@@ -107,12 +112,12 @@ export default function LogoScene() {
       pg.attributes.position.needsUpdate = true;
 
       renderer.render(scene, camera);
-      raf = requestAnimationFrame(tick);
     };
     tick();
 
     return () => {
       cancelAnimationFrame(raf);
+      io.disconnect();
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('touchmove', onMove);
       window.removeEventListener('resize', onResize);

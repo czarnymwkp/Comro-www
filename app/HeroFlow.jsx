@@ -58,9 +58,14 @@ export default function HeroFlow() {
     };
     window.addEventListener('resize', onResize);
 
+    let visible = true;
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
+    io.observe(el);
     const clock = new THREE.Clock();
     let raf;
     const tick = () => {
+      raf = requestAnimationFrame(tick);
+      if (!visible) return;
       const t = clock.getElapsedTime() * (reduce ? 0 : 1);
       for (let i = 0; i < N; i++) {
         const c = curves[i % LINES];
@@ -71,11 +76,11 @@ export default function HeroFlow() {
       core.scale.setScalar(1 + Math.sin(t * 3) * 0.25);
       scene.rotation.y = Math.sin(t * 0.15) * 0.08;
       renderer.render(scene, camera);
-      raf = requestAnimationFrame(tick);
     };
     tick();
     return () => {
       cancelAnimationFrame(raf);
+      io.disconnect();
       window.removeEventListener('resize', onResize);
       renderer.dispose();
       el.removeChild(renderer.domElement);

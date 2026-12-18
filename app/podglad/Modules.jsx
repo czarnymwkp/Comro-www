@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import Deck from './Deck';
+import Deck, { Reveal } from './Deck';
 
 const Chip = ({ c, children }) => <span className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${c}`}>{children}</span>;
 
@@ -139,11 +139,11 @@ export default function Modules() {
   return (
     <section id="funkcje" className="py-24 sm:py-32">
       <div className="container-x">
-        <div className="max-w-3xl">
+        <Reveal className="max-w-3xl">
           <div className="eyebrow">Funkcje</div>
-          <h2 className="mt-3 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">Zamiast sześciu paneli<br className="hidden sm:block" /> otwierasz jeden.</h2>
-          <p className="mt-5 text-lg leading-relaxed text-slate-600">Comro obsługuje całą drogę zamówienia: od wystawienia oferty, przez magazyn i wysyłkę, aż po fakturę i powrót klienta.</p>
-        </div>
+          <h2 className="h2 mt-3">Zamiast sześciu paneli<br className="hidden sm:block" /> otwierasz jeden.</h2>
+          <p className="lead">Comro obsługuje całą drogę zamówienia: od wystawienia oferty, przez magazyn i wysyłkę, aż po fakturę i powrót klienta.</p>
+        </Reveal>
 
         <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <ul className="divide-y divide-slate-200 border-y border-slate-200">

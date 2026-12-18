@@ -13,7 +13,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="pl">
-      <body>{children}</body>
+      <body>
+        <noscript><style>{`.reveal,.deck>*{opacity:1!important;transform:none!important}`}</style></noscript>
+        {children}
+      </body>
     </html>
   );
 }

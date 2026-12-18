@@ -25,3 +25,22 @@ export default function Deck({ children, axis = 'y', className = '', as: Tag = '
     </Tag>
   );
 }
+
+export function useInView(ref, threshold = 0.25) {
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setInView(true); io.disconnect(); } }, { threshold });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref, threshold]);
+  return inView;
+}
+
+// Pojedynczy blok wjeżdżający od dołu po wejściu w widok
+export function Reveal({ children, className = '', delay = 0, as: Tag = 'div' }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, 0.15);
+  return <Tag ref={ref} className={`reveal ${inView ? 'reveal-in' : ''} ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</Tag>;
+}
