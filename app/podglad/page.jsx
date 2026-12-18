@@ -2,6 +2,8 @@
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { brandIcons } from './icons';
+import Modules from './Modules';
+import Deck from './Deck';
 
 // Oficjalne grafiki marek wgrane ręcznie (public/integracje)
 const brandImages = {
@@ -118,7 +120,7 @@ function Pricing() {
             <span className="text-3xl font-extrabold">{pro.toLocaleString('pl-PL', { maximumFractionDigits: 2 })} zł <span className="text-sm font-medium text-slate-500">netto/mies.</span></span>
           </div>
         </div>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <Deck axis="x" className="mt-10 grid gap-6 md:grid-cols-3">
           {[
             { n: 'Start', p: '0 zł', s: 'do 50 zamówień miesięcznie', f: ['Wszystkie integracje i funkcje', 'PriceMap i marketing automation', 'Faktury z KSeF i etykiety', 'Wsparcie mailowe'] },
             { n: 'Pro', p: '79 zł + 0,15 zł', s: 'za zamówienie, do 10 000 miesięcznie', f: ['Wszystko ze Start', 'Do 10 000 zamówień', 'Nielimitowani użytkownicy', 'Pomoc w migracji', 'Wsparcie w 12 h'], hot: true },
@@ -135,7 +137,7 @@ function Pricing() {
               <a href="#beta" className={`mt-6 w-full ${p.hot ? 'btn-primary' : 'btn-ghost'}`}>Dołącz do bety</a>
             </div>
           ))}
-        </div>
+        </Deck>
         <p className="mt-6 text-center text-xs text-slate-500">Ceny netto, do doliczenia 23% VAT. Cennik może się zmienić przed startem płatnej wersji.</p>
       </div>
     </section>
@@ -282,24 +284,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="funkcje" className="py-24">
-        <div className="container-x">
-          <div className="mx-auto max-w-2xl text-center">
-            <div className="eyebrow">Funkcje</div>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Wszystko, czego potrzebuje sklep wielokanałowy</h2>
-            <p className="mt-4 text-slate-600">Zamiast pięciu narzędzi i arkuszy jeden system, który rozmawia z każdym kanałem sprzedaży.</p>
-          </div>
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((f) => (
-              <div key={f.title} className="card transition hover:-translate-y-0.5 hover:shadow-md">
-                <div className="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-xl">{f.icon}</div>
-                <h3 className="mt-4 font-bold">{f.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{f.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Modules />
 
       <section id="pricemap" className="bg-ink py-24 text-white">
         <div className="container-x grid items-center gap-14 lg:grid-cols-2">
@@ -346,11 +331,11 @@ export default function Home() {
           <div className="eyebrow">Migracja</div>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight">Przejdź z BaseLinkera w jeden dzień</h2>
           <p className="mx-auto mt-4 max-w-2xl text-slate-600">Przenosimy produkty, stany, zamówienia i ustawienia integracji. Twoje oferty działają przez cały czas przenosin.</p>
-          <div className="mx-auto mt-10 grid max-w-4xl gap-6 sm:grid-cols-3">
+          <Deck axis="x" className="mx-auto mt-10 grid max-w-4xl gap-6 sm:grid-cols-3">
             {[['1', 'Podłączasz konta', 'Allegro, Erli i sklep przez oficjalne logowanie'], ['2', 'Importujemy dane', 'Produkty, stany i historia zamówień'], ['3', 'Sprzedajesz dalej', 'Bez przerwy w ofertach i wysyłkach']].map(([n, a, b]) => (
               <div key={n} className="card text-left"><div className="grid h-8 w-8 place-items-center rounded-full bg-brand-600 text-sm font-bold text-white">{n}</div><div className="mt-3 font-bold">{a}</div><div className="mt-1 text-sm text-slate-600">{b}</div></div>
             ))}
-          </div>
+          </Deck>
         </div>
       </section>
 

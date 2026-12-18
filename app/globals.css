@@ -4,6 +4,8 @@
 
 html { scroll-behavior: smooth; }
 body { @apply bg-white text-ink antialiased; }
+h1, h2, h3, h4 { @apply font-display; letter-spacing: -0.02em; }
+body { font-feature-settings: 'cv11', 'ss01'; }
 .container-x { @apply mx-auto max-w-6xl px-5; }
 .btn { @apply inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold transition; }
 .btn-primary { @apply btn bg-brand-600 text-white shadow-lg shadow-brand-600/25 hover:bg-brand-700; }
@@ -19,3 +21,17 @@ body { @apply bg-white text-ink antialiased; }
 .marquee-mask { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .marquee-mask:hover > div { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) { .marquee-mask > div { animation: none !important; } }
+
+@keyframes rowIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes barIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.anim-row { animation: rowIn .5s cubic-bezier(.2,.7,.2,1) both; }
+.anim-bar { transform-origin: left; animation: barIn .7s cubic-bezier(.2,.7,.2,1) both; background: linear-gradient(90deg,#F47521,#F8A26B); opacity: .35; }
+@media (prefers-reduced-motion: reduce) { .anim-row, .anim-bar { animation: none; } }
+
+/* Talia kart: elementy wychodzą ze stosu jeden po drugim */
+.deck > * { transition: transform .9s cubic-bezier(.16,.84,.24,1), opacity .5s ease; transition-delay: calc(var(--i) * 110ms); will-change: transform; }
+.deck-y:not(.deck-in) > * { opacity: 0; transform: translateY(calc(var(--i) * -100% - var(--i) * 8px + 24px)) rotate(var(--r)) scale(.94); }
+.deck-x:not(.deck-in) > * { opacity: 0; transform: translateX(calc(var(--i) * -100% - var(--i) * 24px)) translateY(40px) rotate(var(--r)) scale(.92); }
+.deck-in > * { opacity: 1; transform: none; }
+.deck:not(.deck-in) > *:first-child { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .deck > * { transition: none; } }
