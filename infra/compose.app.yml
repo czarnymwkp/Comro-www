@@ -13,6 +13,11 @@ services:
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASS: ${SMTP_PASS:-}
       SMTP_FROM: ${SMTP_FROM:-}
+      INTEGRATIONS_KEY: ${APP_INTEGRATIONS_KEY:-}
+      EBAY_CLIENT_ID: ${EBAY_CLIENT_ID:-}
+      EBAY_CLIENT_SECRET: ${EBAY_CLIENT_SECRET:-}
+      EBAY_RU_NAME: ${EBAY_RU_NAME:-}
+      EBAY_ENV: ${EBAY_ENV:-production}
     depends_on:
       postgres:
         condition: service_healthy
