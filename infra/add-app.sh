@@ -13,7 +13,13 @@ main() {
   cd "$DIR"
 
   echo "== 1/5 Pliki"
-  apt-get install -y -qq git openssh-client >/dev/null
+  if ! command -v git >/dev/null || ! command -v ssh-keygen >/dev/null; then
+    echo "   instaluję git (do 2 minut, czeka też na ewentualne aktualizacje systemu w tle)"
+    # Bez pytań na ekranie: ukryte okno dialogowe zatrzymałoby skrypt bez żadnego komunikatu.
+    export DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a NEEDRESTART_SUSPEND=1
+    apt-get -o DPkg::Lock::Timeout=180 update -qq
+    apt-get -o DPkg::Lock::Timeout=180 -o Dpkg::Options::=--force-confold install -y -qq git openssh-client >/dev/null
+  fi
   for f in compose.app.yml Caddyfile deploy-app.sh; do curl -fsSL "$RAW/$f" -o "$f"; done
   chmod +x deploy-app.sh
 
