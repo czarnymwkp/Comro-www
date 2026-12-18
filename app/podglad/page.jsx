@@ -1,5 +1,8 @@
 'use client';
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
+
+const HeroFlow = dynamic(() => import('../HeroFlow'), { ssr: false });
 
 const channels = ['Allegro', 'Erli', 'WooCommerce', 'Shoper', 'Shopify', 'Amazon', 'Kaufland', 'Temu', 'eBay', 'Empik', 'InPost', 'DPD', 'DHL', 'KSeF'];
 
@@ -25,27 +28,27 @@ function Dashboard() {
   ];
   return (
     <div className="relative">
-      <div className="absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-tr from-brand-200/50 via-cream to-white blur-2xl" />
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-brand-900/10">
+      <div className="absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-tr from-brand-500/30 via-brand-500/5 to-transparent blur-2xl" />
+      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white text-ink shadow-2xl shadow-black/40">
         <div className="flex items-center gap-2 border-b border-slate-100 bg-slate-50 px-4 py-3">
           <span className="h-2.5 w-2.5 rounded-full bg-rose-300" />
           <span className="h-2.5 w-2.5 rounded-full bg-amber-300" />
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-300" />
           <span className="ml-3 text-xs text-slate-400">app.comro.pl / pulpit</span>
         </div>
-        <div className="grid gap-4 p-5 sm:grid-cols-3">
+        <div className="grid grid-cols-3 gap-3 p-4 sm:gap-4 sm:p-5">
           {[
             ['Sprzedaż (mies.)', '184 320 zł', '+12%'],
             ['Marża', '41 270 zł', '22,4%'],
             ['Zamówienia', '2 918', '+8%'],
           ].map(([l, v, d]) => (
-            <div key={l} className="rounded-xl border border-slate-100 p-4">
-              <div className="text-xs text-slate-500">{l}</div>
-              <div className="mt-1 text-xl font-bold">{v}</div>
+            <div key={l} className="rounded-xl border border-slate-100 p-3 sm:p-4">
+              <div className="text-[10px] text-slate-500 sm:text-xs">{l}</div>
+              <div className="mt-1 text-sm font-bold sm:text-xl">{v}</div>
               <div className="text-xs font-semibold text-emerald-600">{d}</div>
             </div>
           ))}
-          <div className="rounded-xl border border-slate-100 p-4 sm:col-span-2">
+          <div className="col-span-3 rounded-xl border border-slate-100 p-4 sm:col-span-2">
             <div className="mb-3 text-xs text-slate-500">Marża dziennie</div>
             <div className="flex h-28 items-end gap-1.5">
               {bars.map((h, i) => (
@@ -53,7 +56,7 @@ function Dashboard() {
               ))}
             </div>
           </div>
-          <div className="rounded-xl border border-slate-100 p-4">
+          <div className="col-span-3 rounded-xl border border-slate-100 p-4 sm:col-span-1">
             <div className="mb-3 text-xs text-slate-500">Kanały</div>
             <div className="space-y-2.5">
               {split.map(([n, p, c]) => (
@@ -64,7 +67,7 @@ function Dashboard() {
               ))}
             </div>
           </div>
-          <div className="rounded-xl border border-brand-100 bg-brand-50 p-4 sm:col-span-3">
+          <div className="col-span-3 rounded-xl border border-brand-100 bg-brand-50 p-4">
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-brand-700">⚡ PriceMap</span>
               <span className="text-slate-500">aktualizacja 2 min temu</span>
@@ -171,51 +174,56 @@ export default function Home() {
   const links = [['Funkcje', '#funkcje'], ['Integracje', '#integracje'], ['PriceMap', '#pricemap'], ['Migracja', '#migracja'], ['Cennik', '#cennik']];
   return (
     <main>
-      <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/85 backdrop-blur">
-        <div className="container-x flex h-16 items-center justify-between">
-          <a href="#" className="flex items-center">
-            <img src="/logo.svg" alt="Comro" className="h-9 w-auto" />
-          </a>
-          <nav className="hidden gap-7 text-sm font-medium text-slate-600 md:flex">
-            {links.map(([l, h]) => <a key={l} href={h} className="hover:text-brand-600">{l}</a>)}
-          </nav>
-          <div className="hidden md:block"><a href="#beta" className="btn-primary">Dołącz do bety</a></div>
-          <button className="md:hidden" aria-label="Menu" onClick={() => setMenu(!menu)}>☰</button>
-        </div>
-        {menu && (
-          <div className="border-t border-slate-100 bg-white md:hidden">
-            <div className="container-x flex flex-col gap-3 py-4 text-sm">
-              {links.map(([l, h]) => <a key={l} href={h} onClick={() => setMenu(false)}>{l}</a>)}
-              <a href="#beta" className="btn-primary" onClick={() => setMenu(false)}>Dołącz do bety</a>
-            </div>
-          </div>
-        )}
-      </header>
+      <div className="relative overflow-hidden bg-navy-900 text-white">
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
+        <div className="pointer-events-none absolute -right-40 -top-40 h-[560px] w-[560px] rounded-full bg-brand-500/25 blur-[120px]" />
 
-      <section className="relative overflow-hidden pb-20 pt-16 sm:pt-24">
-        <div className="absolute inset-x-0 top-0 -z-10 h-[520px] bg-gradient-to-b from-cream to-white" />
-        <div className="container-x grid items-center gap-14 lg:grid-cols-2">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-3 py-1 text-xs font-semibold text-brand-700">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Zapisy do zamkniętej bety
-            </span>
-            <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-              Cała sprzedaż w jednym panelu. <span className="text-brand-600">I ceny, które same pilnują marży.</span>
-            </h1>
-            <p className="mt-5 max-w-xl text-lg text-slate-600">
-              Comro łączy Allegro, Erli i Twój sklep: zamówienia, magazyn, faktury z KSeF i wysyłkę. Do tego PriceMap, czyli ceny konkurencji na żywo, i marketing automation na danych z zamówień.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#beta" className="btn-primary">Dołącz do bety za darmo</a>
-              <a href="#funkcje" className="btn-ghost">Zobacz funkcje</a>
-            </div>
-            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-500">
-              <span>✓ Bez karty</span><span>✓ Wszystkie funkcje w każdym planie</span><span>✓ Migracja z BaseLinkera za nas</span>
-            </div>
+        <header className="sticky top-0 z-50 border-b border-white/10 bg-navy-900/80 backdrop-blur">
+          <div className="container-x flex h-16 items-center justify-between">
+            <a href="#" className="flex items-center"><img src="/logo-ciemne.svg" alt="Comro" className="h-9 w-auto" /></a>
+            <nav className="hidden gap-7 text-sm font-medium text-slate-300 md:flex">
+              {links.map(([l, h]) => <a key={l} href={h} className="transition hover:text-white">{l}</a>)}
+            </nav>
+            <div className="hidden md:block"><a href="#beta" className="btn bg-brand-500 text-white shadow-lg shadow-brand-500/30 hover:bg-brand-600">Dołącz do bety</a></div>
+            <button className="text-2xl md:hidden" aria-label="Menu" onClick={() => setMenu(!menu)}>☰</button>
           </div>
-          <Dashboard />
-        </div>
-      </section>
+          {menu && (
+            <div className="border-t border-white/10 bg-navy-900 md:hidden">
+              <div className="container-x flex flex-col gap-3 py-4 text-sm text-slate-200">
+                {links.map(([l, h]) => <a key={l} href={h} onClick={() => setMenu(false)}>{l}</a>)}
+                <a href="#beta" className="btn bg-brand-500 text-white" onClick={() => setMenu(false)}>Dołącz do bety</a>
+              </div>
+            </div>
+          )}
+        </header>
+
+        <section className="relative pb-24 pt-14 sm:pt-20">
+          <HeroFlow />
+          <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-slate-200">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-500" /> Zapisy do zamkniętej bety
+              </span>
+              <h1 className="mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
+                Cały handel.<br /><span className="text-brand-500">Pod kontrolą.</span>
+              </h1>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
+                Allegro, Erli i Twój sklep w jednym panelu: zamówienia, magazyn, faktury z KSeF i wysyłka. Do tego PriceMap z cenami konkurencji na żywo i marketing automation na danych z zamówień.
+              </p>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <a href="#beta" className="btn bg-brand-500 px-6 text-white shadow-lg shadow-brand-500/30 hover:bg-brand-600">Dołącz do bety za darmo</a>
+                <a href="#funkcje" className="btn border border-white/20 px-6 text-white hover:bg-white/10">Zobacz funkcje</a>
+              </div>
+              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-400">
+                <span><span className="text-brand-500">✓</span> Bez karty</span>
+                <span><span className="text-brand-500">✓</span> Wszystkie funkcje w każdym planie</span>
+                <span><span className="text-brand-500">✓</span> Migracja z BaseLinkera za nas</span>
+              </div>
+            </div>
+            <Dashboard />
+          </div>
+        </section>
+      </div>
 
       <section id="integracje" className="border-y border-slate-100 bg-white py-10">
         <div className="container-x">
