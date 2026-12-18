@@ -8,7 +8,7 @@ const features = [
   { icon: '🏬', title: 'Magazyn i stany', text: 'Jeden katalog produktów, synchronizacja stanów co kilka minut, dokumenty PZ i WZ, wiele magazynów.' },
   { icon: '🧾', title: 'Faktury z KSeF', text: 'Faktury, korekty i paragony wystawiane automatycznie po opłaceniu zamówienia i wysyłane do KSeF.' },
   { icon: '🚚', title: 'Etykiety i wysyłka', text: 'InPost, DPD i DHL. Etykiety dla całej paczki zamówień jednym kliknięciem.' },
-  { icon: '⚡', title: 'LivePrice', text: 'Ceny konkurencji na Allegro na żywo i automatyczny repricing z pilnowaniem minimalnej marży.' },
+  { icon: '⚡', title: 'PriceMap', text: 'Ceny konkurencji na Allegro na żywo i automatyczny repricing z pilnowaniem minimalnej marży.' },
   { icon: '✉️', title: 'Marketing automation', text: 'Porzucone koszyki, prośby o opinię, newslettery i segmenty RFM na danych z zamówień.' },
   { icon: '🤖', title: 'AI do ofert', text: 'Tytuły, opisy i parametry z feedu hurtowni. Tylko fakty z danych, bez zmyślonych specyfikacji.' },
   { icon: '🔁', title: 'Dropshipping z XML', text: 'Podłącz feed hurtowni, a Comro wystawi oferty i będzie pilnować stanów oraz cen zakupu.' },
@@ -66,7 +66,7 @@ function Dashboard() {
           </div>
           <div className="rounded-xl border border-brand-100 bg-brand-50 p-4 sm:col-span-3">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-brand-700">⚡ LivePrice</span>
+              <span className="font-semibold text-brand-700">⚡ PriceMap</span>
               <span className="text-slate-500">aktualizacja 2 min temu</span>
             </div>
             <div className="mt-2 text-sm">Słuchawki X200: konkurent obniżył cenę do <b>149,00 zł</b>. Ustawiono <b>148,49 zł</b> (marża 18%, min. 15%).</div>
@@ -101,7 +101,7 @@ function Pricing() {
         </div>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {[
-            { n: 'Start', p: '0 zł', s: 'do 50 zamówień miesięcznie', f: ['Wszystkie integracje i funkcje', 'LivePrice i marketing automation', 'Faktury z KSeF i etykiety', 'Wsparcie mailowe'] },
+            { n: 'Start', p: '0 zł', s: 'do 50 zamówień miesięcznie', f: ['Wszystkie integracje i funkcje', 'PriceMap i marketing automation', 'Faktury z KSeF i etykiety', 'Wsparcie mailowe'] },
             { n: 'Pro', p: '79 zł + 0,15 zł', s: 'za zamówienie, do 10 000 miesięcznie', f: ['Wszystko ze Start', 'Do 10 000 zamówień', 'Nielimitowani użytkownicy', 'Pomoc w migracji', 'Wsparcie w 12 h'], hot: true },
             { n: 'Firma', p: 'Wycena', s: 'powyżej 10 000 zamówień', f: ['Wszystko z Pro', 'Dedykowany opiekun', 'SLA i wsparcie w 4 h', 'Własne integracje'] },
           ].map((p) => (
@@ -168,7 +168,7 @@ function Beta() {
 
 export default function Home() {
   const [menu, setMenu] = useState(false);
-  const links = [['Funkcje', '#funkcje'], ['Integracje', '#integracje'], ['LivePrice', '#liveprice'], ['Migracja', '#migracja'], ['Cennik', '#cennik']];
+  const links = [['Funkcje', '#funkcje'], ['Integracje', '#integracje'], ['PriceMap', '#pricemap'], ['Migracja', '#migracja'], ['Cennik', '#cennik']];
   return (
     <main>
       <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/85 backdrop-blur">
@@ -203,7 +203,7 @@ export default function Home() {
               Cała sprzedaż w jednym panelu. <span className="text-brand-600">I ceny, które same pilnują marży.</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg text-slate-600">
-              Comro łączy Allegro, Erli i Twój sklep: zamówienia, magazyn, faktury z KSeF i wysyłkę. Do tego LivePrice, czyli ceny konkurencji na żywo, i marketing automation na danych z zamówień.
+              Comro łączy Allegro, Erli i Twój sklep: zamówienia, magazyn, faktury z KSeF i wysyłkę. Do tego PriceMap, czyli ceny konkurencji na żywo, i marketing automation na danych z zamówień.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#beta" className="btn-primary">Dołącz do bety za darmo</a>
@@ -247,10 +247,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="liveprice" className="bg-ink py-24 text-white">
+      <section id="pricemap" className="bg-ink py-24 text-white">
         <div className="container-x grid items-center gap-14 lg:grid-cols-2">
           <div>
-            <div className="text-xs font-bold uppercase tracking-widest text-brand-300">LivePrice</div>
+            <div className="text-xs font-bold uppercase tracking-widest text-brand-300">PriceMap</div>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Wiesz, co robi konkurencja, zanim stracisz sprzedaż</h2>
             <p className="mt-4 text-slate-300">Comro śledzi ceny i pozycje ofert konkurencji na Allegro i Erli. Ty ustawiasz zasady, a system sam zmienia ceny we wszystkich kanałach.</p>
             <ul className="mt-6 space-y-3 text-sm text-slate-200">

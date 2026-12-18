@@ -25,7 +25,7 @@ export default function ComingSoon() {
           Wkrótce wchodzimy <span className="whitespace-nowrap text-brand-500">na rynek.</span>
         </h1>
         <p className="mt-5 max-w-xl text-lg text-slate-300">
-          Comro połączy Allegro, Erli i Twój sklep w jednym panelu. Zamówienia, magazyn, faktury z KSeF, LivePrice i marketing automation.
+          Comro połączy Allegro, Erli i Twój sklep w jednym panelu. Zamówienia, magazyn, faktury z KSeF, PriceMap i marketing automation.
         </p>
       </section>
 
