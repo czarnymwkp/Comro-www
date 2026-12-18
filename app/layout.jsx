@@ -1,7 +1,6 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/plus-jakarta-sans';
 import './globals.css';
-import Hit from './Hit';
 
 export const metadata = {
   title: 'Comro – zamówienia, magazyn i ceny z Allegro, Erli i sklepu w jednym panelu',
@@ -27,7 +26,8 @@ export default function RootLayout({ children }) {
       <body>
         <noscript><style>{`.reveal,.deck>*{opacity:1!important;transform:none!important}`}</style></noscript>
         {children}
-        <Hit />
+        {/* Statystyki: własny serwer Umami, bez cookies */}
+        <script defer src="https://stats.comro.pl/script.js" data-website-id="a6aef073-6990-4fd3-bcd4-dea17300e36f" data-do-not-track="true" />
       </body>
     </html>
   );

@@ -49,7 +49,7 @@ export default function Polityka() {
         <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Polityka prywatności</h1>
         <p className="mt-4 text-slate-600">Obowiązuje od 18 grudnia 2026 r.</p>
         <p className="mt-8 text-lg leading-relaxed text-slate-700">
-          Strona comro.pl zbiera bardzo mało danych. Nie używa plików cookies ani zewnętrznych narzędzi śledzących.
+          Strona comro.pl zbiera bardzo mało danych. Nie używa plików cookies ani narzędzi śledzących zewnętrznych firm.
           Jedyne dane osobowe, o które prosimy, to adres e-mail, jeśli chcesz dostać wiadomość o starcie Comro.
         </p>
 
@@ -89,10 +89,13 @@ export default function Polityka() {
 
         <H3>Statystyka odwiedzin</H3>
         <P>
-          Liczymy odsłony własnym, prostym licznikiem. Zapisuje on godzinę wizyty z dokładnością do pełnej godziny,
-          adres podstrony, nazwę domeny, z której przyszedł ruch, oraz rodzaj urządzenia (telefon, tablet lub komputer).
-          Licznik nie zapisuje adresu IP, nie zakłada plików cookies i nie nadaje żadnego identyfikatora,
-          więc nie pozwala rozpoznać konkretnej osoby.
+          Odwiedziny liczymy programem Umami, który działa na naszym własnym serwerze. Zapisuje on czas wizyty,
+          adres podstrony, stronę, z której przyszedł ruch, rodzaj urządzenia, przeglądarkę, system, język
+          oraz przybliżoną lokalizację (kraj, region, miasto) ustaloną na podstawie adresu IP.
+          Samego adresu IP nie zapisuje i nie używa plików cookies. Odsłony z jednej wizyty łączy okresowo zmienianym,
+          zaszyfrowanym skrótem, z którego nie da się odtworzyć adresu IP ani rozpoznać konkretnej osoby.
+          Podstawą jest nasz uzasadniony interes (art. 6 ust. 1 lit. f RODO), czyli sprawdzanie, jak działa strona.
+          Jeśli Twoja przeglądarka wysyła sygnał „Do Not Track", wizyta nie jest liczona.
         </P>
 
         <H3>Logi serwera</H3>
@@ -108,12 +111,16 @@ export default function Polityka() {
             <strong className="text-ink">LH.pl Sp. z o.o.</strong> z siedzibą w Poznaniu. To dostawca hostingu i poczty,
             na którego serwerach w Polsce działa strona i skrzynka <span className="whitespace-nowrap">{MAIL}</span>.
           </li>
+          <li>
+            <strong className="text-ink">KORBANK S.A.</strong> z siedzibą we Wrocławiu (marka k.pl). To dostawca serwera,
+            na którym działa nasze narzędzie do statystyk odwiedzin.
+          </li>
           <li><strong className="text-ink">Organy publiczne</strong>, wyłącznie wtedy, gdy zobowiązują nas do tego przepisy.</li>
         </Ul>
         <P>Nie sprzedajemy danych i nie udostępniamy ich w celach reklamowych.</P>
 
         <H2>4. Przekazywanie danych poza EOG</H2>
-        <P>Dane z listy oczekujących i licznika przechowujemy wyłącznie na serwerze w Polsce. Nie przekazujemy ich poza Europejski Obszar Gospodarczy.</P>
+        <P>Dane z listy oczekujących i statystyk przechowujemy wyłącznie na serwerach w Polsce. Nie przekazujemy ich poza Europejski Obszar Gospodarczy.</P>
 
         <H2>5. Twoje prawa</H2>
         <dl className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
@@ -145,8 +152,8 @@ export default function Polityka() {
 
         <H2>8. Pliki cookies</H2>
         <P>
-          Strona nie zapisuje plików cookies ani podobnych danych w Twojej przeglądarce. Nie korzystamy z zewnętrznych skryptów
-          analitycznych ani reklamowych, a czcionki ładujemy z własnego serwera. Dlatego nie wyświetlamy okna zgody na cookies.
+          Strona nie zapisuje plików cookies. Nie korzystamy ze skryptów analitycznych ani reklamowych zewnętrznych firm,
+          a statystyki i czcionki ładujemy z własnych serwerów. Dlatego nie wyświetlamy okna zgody na cookies.
         </P>
 
         <H2>9. Zmiany polityki</H2>
