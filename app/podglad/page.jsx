@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
+import { brandIcons } from './icons';
 
 const HeroFlow = dynamic(() => import('../HeroFlow'), { ssr: false });
 
@@ -247,7 +248,17 @@ export default function Home() {
             <div key={r} className="flex w-max gap-4" style={{ animation: `marquee ${r ? 46 : 38}s linear infinite ${r ? 'reverse' : ''}` }}>
               {row.concat(row, row, row).map(([name, type], i) => (
                 <div key={i} className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-5 py-3 shadow-sm">
-                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-navy-900 text-sm font-extrabold text-white">{name[0]}</span>
+                  {brandIcons[name] ? (
+                    <span className="grid h-10 w-10 place-items-center rounded-xl" style={{ background: `#${brandIcons[name].hex}14` }}>
+                      <svg viewBox="0 0 24 24" className="h-8 w-8" fill={`#${brandIcons[name].hex}`} aria-hidden="true"><path d={brandIcons[name].path} /></svg>
+                    </span>
+                  ) : name === 'KSeF' ? (
+                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-50 text-brand-600" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg>
+                    </span>
+                  ) : (
+                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-navy-900 text-sm font-extrabold text-white">{name[0]}</span>
+                  )}
                   <div className="text-left">
                     <div className="text-sm font-bold text-ink">{name}</div>
                     <div className="text-[11px] text-slate-500">{type}</div>
