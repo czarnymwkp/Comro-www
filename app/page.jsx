@@ -59,28 +59,6 @@ export default function ComingSoon() {
         )}
       </section>
 
-      <section className="relative z-10 border-t border-white/10 bg-navy-800/60 py-16">
-        <div className="container-x">
-          <h2 className="text-center text-2xl font-extrabold tracking-tight sm:text-3xl">Co będziemy oferować</h2>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              ['📦', 'Zamówienia z każdego kanału', 'Allegro, Erli, WooCommerce i Shoper w jednej liście, ze statusami i zwrotami.'],
-              ['🏬', 'Magazyn i stany', 'Jeden katalog produktów i synchronizacja stanów we wszystkich kanałach.'],
-              ['🧾', 'Faktury z KSeF i wysyłka', 'Faktury wystawiane automatycznie, etykiety InPost, DPD i DHL jednym kliknięciem.'],
-              ['⚡', 'LivePrice', 'Ceny konkurencji na Allegro na żywo i repricing, który pilnuje minimalnej marży.'],
-              ['✉️', 'Marketing automation', 'Porzucone koszyki, prośby o opinię i newslettery na danych z zamówień.'],
-              ['🔁', 'Migracja z BaseLinkera', 'Przeniesiemy Twoje produkty i zamówienia za Ciebie, bez przerwy w sprzedaży.'],
-            ].map(([i, t, d]) => (
-              <div key={t} className="rounded-2xl border border-white/10 bg-white/5 p-5">
-                <div className="text-2xl">{i}</div>
-                <h3 className="mt-3 font-bold">{t}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <footer className="relative z-10 pb-6 text-center text-xs text-slate-500">© {new Date().getFullYear()} Comro · comro.pl</footer>
     </main>
   );
