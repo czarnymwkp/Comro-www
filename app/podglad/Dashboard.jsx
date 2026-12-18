@@ -49,7 +49,7 @@ export default function Dashboard() {
           </div>
           <div className="col-span-3 rounded-xl border border-brand-100 bg-brand-50 p-4">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-brand-700">⚡ PriceMap</span>
+              <span className="font-semibold text-brand-700"><span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-brand-500 align-middle" />PriceMap</span>
               <span className="text-slate-500">aktualizacja 2 min temu</span>
             </div>
             <div className="mt-2 text-sm">Słuchawki X200: konkurent obniżył cenę do <b>149,00 zł</b>. Ustawiono <b>148,49 zł</b> (marża 18%, min. 15%).</div>

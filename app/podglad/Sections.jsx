@@ -66,7 +66,7 @@ export function OrderFlow() {
             <div key={ch} className="anim-row relative flex items-center justify-between rounded-2xl bg-white p-4 text-ink">
               <div className="flex items-center gap-3">
                 <BrandLogo name={cur.name} className="h-10 w-10 rounded-xl" />
-                <div><div className="text-sm font-bold">Nowe zamówienie</div><div className="text-xs text-slate-500">{cur.label} · {cur.id} · {cur.who}</div></div>
+                <div><div className="text-sm font-bold">Nowe zamówienie</div><div className="text-xs text-slate-500">{cur.id} · {cur.who}</div></div>
               </div>
               <div className="whitespace-nowrap text-lg font-extrabold">{cur.sum}</div>
             </div>
@@ -91,9 +91,9 @@ export function OrderFlow() {
           <div>
             <div className="mb-3 text-[11px] font-bold uppercase tracking-widest text-slate-500">Co dostaje każdy po drodze</div>
             <ul className="grid grid-cols-2 gap-2 lg:grid-cols-1">
-              {flowSteps.map(([, , who, what, icon], i) => (
+              {flowSteps.map(([, , who, what], i) => (
                 <li key={who} className={`rounded-2xl border bg-white px-4 py-3 transition duration-500 ${i < step ? 'border-brand-300 shadow-md' : 'border-slate-200 opacity-50'}`}>
-                  <div className="flex items-center gap-2 text-sm font-bold"><span className={i < step ? 'text-brand-600' : 'text-slate-400'}><Icon n={icon} className="h-4 w-4" /></span>{who}</div>
+                  <div className="flex items-center gap-2.5 text-sm font-bold"><span className={`h-2 w-2 rounded-full transition-colors duration-500 ${i < step ? 'bg-brand-500' : 'bg-slate-300'}`} />{who}</div>
                   <div className="mt-0.5 text-xs text-slate-500">{what}</div>
                 </li>
               ))}
@@ -148,7 +148,7 @@ function PriceMapDemo() {
         })}
       </div>
       <div key={p} className={`anim-row mt-1 flex items-center gap-3 rounded-xl px-4 py-3 text-sm ${tones[ph.tone]}`}>
-        <Icon n={ph.tone === 'ok' ? 'check' : ph.tone === 'warn' ? 'bell' : 'shield'} className="h-4 w-4 shrink-0" />{ph.msg}
+        <span className="h-2 w-2 shrink-0 rounded-full bg-current" />{ph.msg}
       </div>
       <div className="mt-5 grid grid-cols-2 gap-4 text-sm">
         <div><div className="text-xs text-slate-400">Pozycja</div><div className="mt-0.5 text-xl font-extrabold text-white">{rank} <span className="text-sm font-medium text-slate-400">z 14 ofert</span></div></div>
@@ -178,14 +178,17 @@ export function PriceMapSection() {
           <p className="mt-5 text-lg leading-relaxed text-slate-300">PriceMap śledzi ceny i pozycje konkurencji na Allegro i Erli. Ty ustawiasz zasady, a Comro zmienia ceny we wszystkich kanałach i zatrzymuje się na granicy, którą wyznaczysz.</p>
           <Deck className="mt-8 space-y-3">
             {[
-              ['bolt', 'Reguły', 'Najtańsza oferta, X zł poniżej lidera albo stała pozycja.'],
-              ['shield', 'Granica marży', 'Twarde minimum marży i maksymalna obniżka.'],
-              ['bell', 'Alerty', 'Nowy konkurent albo nagły spadek cen od razu w powiadomieniu.'],
-              ['refresh', 'Oficjalne API', 'Ceny zmieniamy przez API Allegro, we wszystkich kanałach naraz.'],
-            ].map(([ic, t, d]) => (
-              <div key={t} className="flex items-start gap-4 rounded-2xl border border-white/10 bg-navy-800/70 px-5 py-4 backdrop-blur">
-                <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-500/15 text-brand-300"><Icon n={ic} /></span>
-                <span><span className="block font-bold">{t}</span><span className="block text-sm text-slate-400">{d}</span></span>
+              ['Reguły', 'Najtańsza oferta, X zł poniżej lidera albo stała pozycja.', 'lider − 0,50 zł'],
+              ['Granica marży', 'Twarde minimum marży i maksymalna obniżka.', 'min. 15%'],
+              ['Alerty', 'Nowy konkurent albo nagły spadek cen od razu w powiadomieniu.', '−2,10 zł · teraz'],
+              ['Oficjalne API', 'Ceny zmieniamy przez API Allegro, we wszystkich kanałach naraz.', 'Allegro REST API'],
+            ].map(([t, d, token], i) => (
+              <div key={t} className="rounded-2xl border border-white/10 bg-navy-800/70 px-5 py-4 backdrop-blur">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-baseline gap-3"><span className="font-mono text-xs text-brand-300">0{i + 1}</span><span className="font-display text-lg font-bold">{t}</span></div>
+                  <code className="whitespace-nowrap rounded-md border border-white/10 bg-white/5 px-2 py-1 font-mono text-[11px] text-slate-300">{token}</code>
+                </div>
+                <p className="mt-1 pl-7 text-sm text-slate-400">{d}</p>
               </div>
             ))}
           </Deck>
@@ -207,13 +210,13 @@ export function Marketing() {
             <div className="absolute inset-0 -translate-x-3 translate-y-2 -rotate-2 rounded-3xl bg-navy-900/90" />
             <div className="relative rounded-3xl border border-slate-200 bg-white p-6 shadow-xl">
               <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-navy-900 text-white"><Icon n="mail" /></span>
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-navy-900 font-display text-sm font-bold text-brand-500">TS</span>
                 <div className="min-w-0 flex-1"><div className="text-sm font-bold">Twój sklep</div><div className="truncate text-xs text-slate-500">Coś zostało w Twoim koszyku</div></div>
                 <span className="rounded-md bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">auto</span>
               </div>
               <div className="mt-5 text-sm text-slate-600">Cześć Aniu, zostawiliśmy to dla Ciebie:</div>
               <div className="mt-3 flex items-center gap-4 rounded-2xl bg-cream p-3">
-                <div className="grid h-14 w-14 place-items-center rounded-xl bg-white text-slate-400"><Icon n="box" className="h-6 w-6" /></div>
+                <div className="h-14 w-14 rounded-xl bg-gradient-to-br from-[#8a5a3c] to-[#4a2d1c] shadow-inner" />
                 <div className="flex-1"><div className="text-sm font-bold">Etui skórzane</div><div className="text-xs text-slate-500">1 szt.</div></div>
                 <div className="font-bold">89,00 zł</div>
               </div>
@@ -230,14 +233,17 @@ export function Marketing() {
           </Reveal>
           <Deck className="mt-8 space-y-3">
             {[
-              ['cart', 'Porzucony koszyk', 'Przypomnienie po godzinie, z produktami z koszyka.'],
-              ['star', 'Prośba o opinię', 'Kilka dni po doręczeniu paczki.'],
-              ['box', 'Powrót na stan', 'Mail, gdy produkt znów jest dostępny.'],
-              ['mail', 'Newsletter', 'Segmenty RFM i testy A/B bez eksportu list.'],
-            ].map(([ic, t, d]) => (
-              <div key={t} className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
-                <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600"><Icon n={ic} /></span>
-                <span><span className="block font-bold">{t}</span><span className="block text-sm text-slate-600">{d}</span></span>
+              ['Porzucony koszyk', 'Przypomnienie z produktami, które zostały w koszyku.', 'po 1 h'],
+              ['Prośba o opinię', 'Wychodzi sama, gdy paczka jest już u klienta.', 'po doręczeniu'],
+              ['Powrót na stan', 'Mail do osób, które czekały na produkt.', 'gdy stan > 0'],
+              ['Newsletter', 'Segmenty RFM i testy A/B bez eksportu list.', 'RFM · A/B'],
+            ].map(([t, d, token], i) => (
+              <div key={t} className="rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-baseline gap-3"><span className="font-mono text-xs text-brand-600">0{i + 1}</span><span className="font-display text-lg font-bold">{t}</span></div>
+                  <code className="whitespace-nowrap rounded-md bg-cream px-2 py-1 font-mono text-[11px] text-slate-600">{token}</code>
+                </div>
+                <p className="mt-1 pl-7 text-sm text-slate-600">{d}</p>
               </div>
             ))}
           </Deck>
@@ -262,7 +268,7 @@ export function Compare() {
             <h3 className="text-xl font-bold text-slate-500">Dziś: każde narzędzie osobno</h3>
             <ul className="mt-6 space-y-4">
               {['Osobny panel dla każdego marketplace’u', 'Stany magazynowe pilnowane w arkuszu', 'Faktury wystawiane ręcznie', 'Ceny konkurencji sprawdzane „na oko”', 'Maile do klientów, gdy znajdzie się czas'].map((t) => (
-                <li key={t} className="flex items-start gap-3 text-slate-600"><span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-slate-100 text-slate-400"><Icon n="x" className="h-3.5 w-3.5" /></span>{t}</li>
+                <li key={t} className="flex items-start gap-3 text-slate-600"><span className="w-5 shrink-0 text-center font-mono text-slate-300">×</span>{t}</li>
               ))}
             </ul>
           </div>
