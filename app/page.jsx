@@ -1,7 +1,11 @@
 'use client';
 import dynamic from 'next/dynamic';
 
+import Waitlist from './Waitlist';
+
 const LogoScene = dynamic(() => import('./LogoScene'), { ssr: false });
+// Formularz zapisów włączamy dopiero, gdy działa skrzynka kontakt@comro.pl (build z NEXT_PUBLIC_WAITLIST=1).
+const FORM = process.env.NEXT_PUBLIC_WAITLIST === '1';
 
 export default function ComingSoon() {
   return (
@@ -27,9 +31,13 @@ export default function ComingSoon() {
         <p className="mt-5 max-w-xl text-lg text-slate-300">
           Comro połączy Allegro, Erli i Twój sklep w jednym panelu. Zamówienia, magazyn, faktury z KSeF, PriceMap i marketing automation.
         </p>
+        {FORM && <Waitlist />}
       </section>
 
-      <footer className="relative z-10 pb-6 text-center text-xs text-slate-500">© {new Date().getFullYear()} Comro</footer>
+      <footer className="relative z-10 pb-6 text-center text-xs text-slate-500">
+        © {new Date().getFullYear()} Comro
+        <a href="/polityka-prywatnosci/" className="ml-3 underline underline-offset-2 hover:text-slate-300">Polityka prywatności</a>
+      </footer>
     </main>
   );
 }

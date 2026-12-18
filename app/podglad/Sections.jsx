@@ -410,7 +410,7 @@ export function Beta() {
                   <input required type="email" name="email" placeholder="Twój e-mail" className="w-full rounded-xl border-0 px-4 py-3.5 text-ink" />
                   <input name="shop" placeholder="Adres sklepu lub konta Allegro (opcjonalnie)" className="w-full rounded-xl border-0 px-4 py-3.5 text-ink" />
                   <input type="text" name="website" tabIndex="-1" autoComplete="off" className="hidden" />
-                  <label className="flex gap-2 text-xs text-slate-400"><input required type="checkbox" name="consent" value="1" className="mt-0.5" />Zgadzam się na kontakt w sprawie bety Comro. Możesz wycofać zgodę w każdej chwili.</label>
+                  <label className="flex gap-2 text-xs text-slate-400"><input required type="checkbox" name="consent" value="1" className="mt-0.5" /><span>Zgadzam się na kontakt w sprawie bety Comro. Zgodę możesz wycofać w każdej chwili. Szczegóły w <a href="/polityka-prywatnosci/" className="underline hover:text-white">polityce prywatności</a>.</span></label>
                   <button disabled={state === 'sending'} className="btn w-full bg-brand-500 py-3.5 text-white shadow-lg shadow-brand-500/30 hover:bg-brand-600">{state === 'sending' ? 'Wysyłanie…' : 'Zapisz mnie do bety'}</button>
                   {state === 'error' && <p className="text-sm text-rose-200">Nie udało się zapisać. Spróbuj ponownie za chwilę.</p>}
                 </form>
