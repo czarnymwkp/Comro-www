@@ -4,7 +4,12 @@ import dynamic from 'next/dynamic';
 
 const HeroFlow = dynamic(() => import('../HeroFlow'), { ssr: false });
 
-const channels = ['Allegro', 'Erli', 'WooCommerce', 'Shoper', 'Shopify', 'Amazon', 'Kaufland', 'Temu', 'eBay', 'Empik', 'InPost', 'DPD', 'DHL', 'KSeF'];
+const groups = [
+  [['Allegro', 'Marketplace'], ['Erli', 'Marketplace'], ['Amazon', 'Marketplace'], ['Kaufland', 'Marketplace'], ['Temu', 'Marketplace']],
+  [['eBay', 'Marketplace'], ['Empik', 'Marketplace']],
+  [['WooCommerce', 'Sklep'], ['Shoper', 'Sklep'], ['Shopify', 'Sklep'], ['InPost', 'Kurier']],
+  [['DPD', 'Kurier'], ['DHL', 'Kurier'], ['KSeF', 'e-Faktury']],
+];
 
 const features = [
   { icon: '📦', title: 'Zamówienia z każdego kanału', text: 'Allegro, Erli i Twój sklep w jednej liście. Statusy, zwroty i automatyczne akcje bez przełączania kart.' },
@@ -225,14 +230,32 @@ export default function Home() {
         </section>
       </div>
 
-      <section id="integracje" className="border-y border-slate-100 bg-white py-10">
-        <div className="container-x">
-          <p className="text-center text-sm font-medium text-slate-500">Integracje z marketplace'ami, sklepami, kurierami i KSeF</p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            {channels.map((c) => (
-              <span key={c} className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-700">{c}</span>
+      <section id="integracje" className="relative overflow-hidden bg-cream py-16">
+        <div className="container-x flex flex-col items-center gap-6 text-center sm:flex-row sm:justify-between sm:text-left">
+          <div>
+            <div className="eyebrow">Integracje</div>
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Podłączasz raz. Sprzedajesz wszędzie.</h2>
+          </div>
+          <div className="flex gap-8">
+            {[['14+', 'integracji na start'], ['5 min', 'sync stanów'], ['0 zł', 'za każdą kolejną']].map(([n, l]) => (
+              <div key={l}><div className="text-2xl font-extrabold text-brand-600">{n}</div><div className="text-xs text-slate-500">{l}</div></div>
             ))}
           </div>
+        </div>
+        <div className="marquee-mask mt-10 space-y-4">
+          {[groups[0].concat(groups[1]), groups[2].concat(groups[3])].map((row, r) => (
+            <div key={r} className="flex w-max gap-4" style={{ animation: `marquee ${r ? 46 : 38}s linear infinite ${r ? 'reverse' : ''}` }}>
+              {row.concat(row, row, row).map(([name, type], i) => (
+                <div key={i} className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-5 py-3 shadow-sm">
+                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-navy-900 text-sm font-extrabold text-white">{name[0]}</span>
+                  <div className="text-left">
+                    <div className="text-sm font-bold text-ink">{name}</div>
+                    <div className="text-[11px] text-slate-500">{type}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
       </section>
 

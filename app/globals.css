@@ -14,3 +14,8 @@ body { @apply bg-white text-ink antialiased; }
 .spinner { width: 16px; height: 16px; border-radius: 9999px; border: 2px solid rgba(244,117,33,0.25); border-top-color: #F47521; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-mask { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-mask:hover > div { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .marquee-mask > div { animation: none !important; } }
