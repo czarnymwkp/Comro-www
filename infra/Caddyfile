@@ -1,0 +1,19 @@
+# Caddy sam pobiera i odnawia certyfikaty SSL. Wymaga rekordów A w DNS wskazujących na ten serwer.
+{
+	email {$ACME_EMAIL}
+}
+
+n8n.{$DOMAIN} {
+	encode gzip
+	reverse_proxy n8n:5678
+}
+
+stats.{$DOMAIN} {
+	encode gzip
+	reverse_proxy umami:3000
+}
+
+kaneo.{$DOMAIN} {
+	encode gzip
+	reverse_proxy kaneo:5173
+}
