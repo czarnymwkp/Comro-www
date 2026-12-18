@@ -3,6 +3,12 @@ import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { brandIcons } from './icons';
 
+// Oficjalne grafiki marek wgrane ręcznie (public/integracje)
+const brandImages = {
+  Erli: { src: '/integracje/erli.png', fit: 'object-cover' },
+  Amazon: { src: '/integracje/amazon.png', fit: 'object-contain bg-white border border-slate-100 p-0.5' },
+};
+
 const HeroFlow = dynamic(() => import('../HeroFlow'), { ssr: false });
 
 const groups = [
@@ -248,7 +254,9 @@ export default function Home() {
             <div key={r} className="flex w-max gap-4" style={{ animation: `marquee ${r ? 46 : 38}s linear infinite ${r ? 'reverse' : ''}` }}>
               {row.concat(row, row, row).map(([name, type], i) => (
                 <div key={i} className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-5 py-3 shadow-sm">
-                  {brandIcons[name] ? (
+                  {brandImages[name] ? (
+                    <img src={brandImages[name].src} alt="" className={`h-10 w-10 rounded-xl ${brandImages[name].fit}`} />
+                  ) : brandIcons[name] ? (
                     <span className="grid h-10 w-10 place-items-center rounded-xl" style={{ background: `#${brandIcons[name].hex}14` }}>
                       <svg viewBox="0 0 24 24" className="h-8 w-8" fill={`#${brandIcons[name].hex}`} aria-hidden="true"><path d={brandIcons[name].path} /></svg>
                     </span>
