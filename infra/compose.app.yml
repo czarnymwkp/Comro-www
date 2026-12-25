@@ -18,6 +18,10 @@ services:
       EBAY_CLIENT_SECRET: ${EBAY_CLIENT_SECRET:-}
       EBAY_RU_NAME: ${EBAY_RU_NAME:-}
       EBAY_ENV: ${EBAY_ENV:-production}
+      ALLEGRO_CLIENT_ID: ${ALLEGRO_CLIENT_ID:-}
+      ALLEGRO_CLIENT_SECRET: ${ALLEGRO_CLIENT_SECRET:-}
+      ALLEGRO_ENV: ${ALLEGRO_ENV:-production}
+      OPERATOR_EMAILS: ${APP_OPERATOR_EMAILS:-}
     depends_on:
       postgres:
         condition: service_healthy
